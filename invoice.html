@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padel X | Invoice Booking</title>
+  <meta name="description" content="Invoice booking lapangan Padel X Anda.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── Navbar ──────────────────────────────────────────── -->
+<nav class="navbar no-print">
+  <a href="index.html" class="navbar-brand">PADEL<span class="x">X</span></a>
+  <div class="navbar-links">
+    <a href="index.html">Book</a>
+    <a href="history.html">History</a>
+    <a href="#" id="moodNavBtn" class="nav-accent">⚡ Mood Check</a>
+  </div>
+</nav>
+
+<!-- ─── Main ─────────────────────────────────────────────── -->
+<main class="page-wrapper" style="margin-top: 80px;">
+
+  <!-- Standalone Booking Invoice Card -->
+  <div class="card" id="invoice-card">
+    <div class="invoice-head">
+      <div class="invoice-logo">PADEL<span class="x">X</span></div>
+      <div class="invoice-id" id="invoiceId">INVOICE: PX-XXXXXXXX</div>
+      <div class="invoice-paid">✓ PAID / SELESAI</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Detail Pelanggan</label>
+      <div style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.6;">
+        <div><strong>Nama:</strong> <span id="invName">-</span></div>
+        <div><strong>Nomor HP:</strong> <span id="invPhone">-</span></div>
+        <div><strong>Waktu Transaksi:</strong> <span id="invDate">-</span></div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Deskripsi Item</th>
+          <th style="text-align: right;">Total</th>
+        </tr>
+      </thead>
+      <tbody id="invoiceItems">
+        <!-- Injected dynamic rows -->
+        <tr>
+          <td colspan="2" class="text-center text-muted">Memuat invoice...</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td style="font-weight: 700; padding-top: 1rem;">Total Pembayaran</td>
+          <td style="text-align: right; padding-top: 1rem;" class="invoice-total" id="invTotal">Rp 0</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="hr"></div>
+    <div class="alert alert-info" style="font-size: 0.82rem; text-align:center;">
+      ✓ Lapangan berhasil dibooking! Silakan datang 10 menit sebelum waktu bermain. Tunjukkan invoice ini di resepsionis.
+    </div>
+
+    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;" class="no-print">
+      <button class="btn-secondary ml-auto" onclick="window.print()">🖨️ Cetak Invoice</button>
+      <a href="history.html" class="btn-secondary" style="text-decoration:none;">Riwayat Pesanan</a>
+      <a href="index.html" class="btn-primary" style="text-decoration:none; display:inline-block; width:auto; line-height: 1;">Book Lapangan Lagi</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ─── Mood Modal ──────────────────────────────────────── -->
+<div id="moodOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;">
+  <div class="card" style="max-width:480px;width:90%;max-height:90vh;overflow-y:auto;position:relative;padding:2rem;">
+    <button onclick="closeMoodModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-secondary);font-size:1.4rem;cursor:pointer;">×</button>
+    <h3 style="font-size:1.5rem;font-weight:800;margin-bottom:0.3rem;">How's your <span style="color:var(--accent)">mood</span> today? ⚡</h3>
+    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:1.5rem;">Pilih mood kamu untuk rekomendasi minuman terbaik!</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;" id="moodCards">
+      <div class="mood-btn" data-mood="senang" onclick="selectMood(this)">😄 Senang</div>
+      <div class="mood-btn" data-mood="lemas"  onclick="selectMood(this)">🥱 Lemas</div>
+      <div class="mood-btn" data-mood="sedih"  onclick="selectMood(this)">😢 Sedih</div>
+      <div class="mood-btn" data-mood="sakit"  onclick="selectMood(this)">🤒 Sakit</div>
+    </div>
+    <div id="moodRec" style="display:none;margin-top:1.25rem;padding:1rem;background:var(--accent-dim);border:1px solid rgba(57,255,20,.2);border-radius:12px;text-align:center;">
+      <div id="moodDrinkName" style="font-weight:800;font-size:1.05rem;color:var(--accent);margin-bottom:0.3rem;"></div>
+      <div id="moodDrinkDesc" style="font-size:0.82rem;color:var(--text-secondary);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Floating mood button ───────────────────────────── -->
+<div onclick="openMoodModal()" class="no-print" style="position:fixed;bottom:2rem;right:2rem;z-index:800;padding:0.7rem 1.2rem;background:rgba(14,14,26,.9);border:1px solid var(--accent);border-radius:100px;color:var(--accent);font-size:0.85rem;font-weight:700;cursor:pointer;backdrop-filter:blur(12px);animation:floatPulse 3s ease-in-out infinite;">
+  ⚡ Mood Check
+</div>
+
+<footer class="footer no-print">
+  <div>© 2026 <strong>Padel X</strong> — Premium Court Booking. All rights reserved.</div>
+</footer>
+
+<style>
+.mood-btn {
+  padding: 1rem; border-radius: 12px; border: 1.5px solid var(--glass-border);
+  background: rgba(255,255,255,.03); cursor: pointer; text-align: center;
+  font-weight: 700; font-size: 1.05rem; transition: all .2s;
+}
+.mood-btn:hover, .mood-btn.active {
+  border-color: var(--accent); background: var(--accent-dim); color: var(--accent);
+}
+@keyframes floatPulse {
+  0%,100% { box-shadow: 0 0 8px rgba(57,255,20,.3); }
+  50% { box-shadow: 0 0 22px rgba(57,255,20,.6); }
+}
+
+/* Print layout settings */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .page-wrapper { padding: 0 !important; margin: 0 !important; }
+  .card { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+  .invoice-logo .x, .invoice-paid { color: #000 !important; text-shadow: none !important; }
+  .invoice-total { color: #000 !important; }
+  .invoice-table th { color: #555 !important; border-bottom: 2px solid #000 !important; }
+  .invoice-table td { color: #111 !important; border-bottom: 1px solid #ccc !important; }
+  .hr { border-top: 1px solid #000 !important; }
+}
+</style>
+
+<script src="invoice.js"></script>
+</body>
+</html>

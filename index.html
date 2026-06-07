@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padel X | Premium Court Booking</title>
+  <meta name="description" content="Book premium padel courts at Padel X. Choose your court, time, and bundle package online.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── Navbar ──────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">PADEL<span class="x">X</span></a>
+  <div class="navbar-links">
+    <a href="index.html" class="active">Book</a>
+    <a href="history.html">History</a>
+    <a href="#" id="moodNavBtn" class="nav-accent">⚡ Mood Check</a>
+  </div>
+</nav>
+
+<!-- ─── Hero ─────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-logo">
+    <span class="l1">P</span><span class="l2">A</span><span class="l3">D</span><span class="l4">E</span><span class="l5">L</span><span class="lx">&nbsp;X</span>
+  </div>
+  <div class="hero-slogan">
+    Play&nbsp;
+    <span class="padel-p">P</span><span class="padel-a">A</span><span class="padel-d">D</span><span class="padel-e">E</span><span class="padel-l">L</span>
+    &nbsp;Like a Pro
+  </div>
+</header>
+
+<!-- ─── Main ─────────────────────────────────────────────── -->
+<main class="page-wrapper">
+
+  <!-- ① Your Details -->
+  <div class="card" id="card-details">
+    <div class="card-header">
+      <div class="step-badge">1</div>
+      <span class="card-title">Your Details</span>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="fullName">Full Name *</label>
+        <input class="form-input" type="text" id="fullName" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phoneNumber">Phone Number *</label>
+        <input class="form-input" type="tel" id="phoneNumber" placeholder="+62 812 3456 7890" required>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② Select Court -->
+  <div class="card" id="card-court">
+    <div class="card-header">
+      <div class="step-badge">2</div>
+      <span class="card-title">Select Court</span>
+    </div>
+    <div class="court-grid">
+      <!-- Court 1 — Red -->
+      <div class="court-option court-red" data-court="1" data-name="Court 1 — Red" onclick="selectCourt(this)">
+        <div class="court-tick">✓</div>
+        <img src="court_red.png" alt="Red Court" onerror="this.style.background='#ff3131';this.style.height='130px'">
+        <div class="court-label">
+          <div class="court-label-name">Court 1 · Red</div>
+          <div class="court-label-price">Rp 300.000 / jam</div>
+        </div>
+      </div>
+      <!-- Court 2 — Blue -->
+      <div class="court-option court-blue" data-court="2" data-name="Court 2 — Blue" onclick="selectCourt(this)">
+        <div class="court-tick">✓</div>
+        <img src="court_blue.png" alt="Blue Court" onerror="this.style.background='#00b4ff';this.style.height='130px'">
+        <div class="court-label">
+          <div class="court-label-name">Court 2 · Blue</div>
+          <div class="court-label-price">Rp 300.000 / jam</div>
+        </div>
+      </div>
+      <!-- Court 3 — Green (CSS gradient fallback) -->
+      <div class="court-option court-green" data-court="3" data-name="Court 3 — Green" onclick="selectCourt(this)">
+        <div class="court-tick">✓</div>
+        <div class="court-img-green"></div>
+        <div class="court-label">
+          <div class="court-label-name">Court 3 · Green</div>
+          <div class="court-label-price">Rp 300.000 / jam</div>
+        </div>
+      </div>
+    </div>
+    <div id="courtError" class="alert alert-warn mt-2" style="display:none">⚠ Pilih lapangan terlebih dahulu.</div>
+  </div>
+
+  <!-- ③ Bundling Packages -->
+  <div class="card" id="card-bundle">
+    <div class="card-header">
+      <div class="step-badge">3</div>
+      <span class="card-title">Bundling Packages</span>
+    </div>
+    <div class="bundle-grid">
+      <!-- No Bundle -->
+      <div class="bundle-card no-bundle selected" data-bundle="none" data-hours="0" onclick="selectBundle(this)">
+        <div class="bundle-name">🎾 No Bundle</div>
+        <div class="bundle-price">Rp 300.000/jam</div>
+        <ul class="bundle-includes">
+          <li>Bayar per jam</li>
+          <li>Diskon 10% jika 2+ jam</li>
+          <li>Pilih extras bebas</li>
+        </ul>
+      </div>
+      <!-- Duo Pack -->
+      <div class="bundle-card" data-bundle="duo" data-hours="1" onclick="selectBundle(this)">
+        <div class="bundle-badge">POPULER</div>
+        <div class="bundle-name">⚡ Duo Pack</div>
+        <div class="bundle-price">Rp 380.000</div>
+        <ul class="bundle-includes">
+          <li>1 jam sesi</li>
+          <li>1 pasang raket</li>
+          <li>1 mineral water</li>
+        </ul>
+      </div>
+      <!-- Pro Pack -->
+      <div class="bundle-card" data-bundle="pro" data-hours="2" onclick="selectBundle(this)">
+        <div class="bundle-badge" style="background:var(--neon-blue);">PRO</div>
+        <div class="bundle-name">🏆 Pro Pack</div>
+        <div class="bundle-price">Rp 720.000</div>
+        <ul class="bundle-includes">
+          <li>2 jam sesi (berurutan)</li>
+          <li>1 pasang raket</li>
+          <li>1 mineral water</li>
+          <li>1 tube bola</li>
+        </ul>
+      </div>
+      <!-- Master Pack -->
+      <div class="bundle-card" data-bundle="master" data-hours="2" onclick="selectBundle(this)">
+        <div class="bundle-badge" style="background:var(--neon-yellow);color:#000;">MASTER</div>
+        <div class="bundle-name">👑 Master Pack</div>
+        <div class="bundle-price">Rp 1.150.000</div>
+        <ul class="bundle-includes">
+          <li>2 jam sesi (berurutan)</li>
+          <li>2 pasang raket</li>
+          <li>2 private coach</li>
+          <li>1 tube bola</li>
+        </ul>
+      </div>
+    </div>
+    <div id="bundleInfo" class="alert alert-info mt-2" style="display:none"></div>
+  </div>
+
+  <!-- ④ Choose Date & Time -->
+  <div class="card" id="card-datetime">
+    <div class="card-header">
+      <div class="step-badge">4</div>
+      <span class="card-title">Choose Date &amp; Time</span>
+    </div>
+    <div class="date-row">
+      <label class="form-label" for="bookDate">Tanggal</label>
+      <input class="form-input" type="date" id="bookDate" style="max-width:260px;">
+    </div>
+    <label class="form-label">Pilih Slot Waktu (per jam)</label>
+    <div class="time-grid" id="timeGrid">
+      <!-- Injected by JS -->
+    </div>
+    <div class="time-summary" id="timeSummary"></div>
+    <div id="timeError" class="alert alert-warn mt-2" style="display:none"></div>
+  </div>
+
+  <!-- ⑤ Extras / Add-ons -->
+  <div class="card" id="card-extras">
+    <div class="card-header">
+      <div class="step-badge">5</div>
+      <span class="card-title">Extras / Add-ons</span>
+    </div>
+    <div class="extras-list" id="extrasList">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- ⑥ Special Request -->
+  <div class="card" id="card-special">
+    <div class="card-header">
+      <div class="step-badge">6</div>
+      <span class="card-title">Special Request</span>
+    </div>
+    <label class="form-label" for="specialReq">Permintaan Khusus (opsional)</label>
+    <textarea class="form-textarea" id="specialReq" placeholder="Contoh: mohon siapkan handuk, air panas, dll…"></textarea>
+  </div>
+
+  <!-- ⑦ Order Summary & Total -->
+  <div class="card" id="card-summary">
+    <div class="card-header">
+      <div class="step-badge">7</div>
+      <span class="card-title">Order Summary</span>
+    </div>
+    <div class="summary-rows" id="summaryRows">
+      <div class="summary-row">
+        <span class="sr-label">Court</span>
+        <span class="sr-value" id="sumCourt">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="sr-label">Tanggal</span>
+        <span class="sr-value" id="sumDate">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="sr-label">Waktu</span>
+        <span class="sr-value" id="sumTime">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="sr-label">Bundle</span>
+        <span class="sr-value" id="sumBundle">No Bundle</span>
+      </div>
+      <div class="summary-row">
+        <span class="sr-label">Extras</span>
+        <span class="sr-value" id="sumExtras">—</span>
+      </div>
+      <div class="summary-row total-row">
+        <span class="sr-label">Total</span>
+        <span class="sr-value" id="sumTotal">Rp 0</span>
+      </div>
+    </div>
+    <button class="btn-primary" id="proceedBtn" onclick="proceedToPayment()">
+      Proceed to Payment →
+    </button>
+    <div id="formError" class="alert alert-error mt-2" style="display:none"></div>
+  </div>
+
+</main>
+
+<!-- ─── Mood Modal ──────────────────────────────────────── -->
+<div id="moodOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;">
+  <div class="card" style="max-width:480px;width:90%;max-height:90vh;overflow-y:auto;position:relative;padding:2rem;">
+    <button onclick="closeMoodModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-secondary);font-size:1.4rem;cursor:pointer;">×</button>
+    <h3 style="font-size:1.5rem;font-weight:800;margin-bottom:0.3rem;">How's your <span style="color:var(--accent)">mood</span> today? ⚡</h3>
+    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:1.5rem;">Pilih mood kamu untuk rekomendasi minuman terbaik!</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;" id="moodCards">
+      <div class="mood-btn" data-mood="senang" onclick="selectMood(this)">😄 Senang</div>
+      <div class="mood-btn" data-mood="lemas"  onclick="selectMood(this)">🥱 Lemas</div>
+      <div class="mood-btn" data-mood="sedih"  onclick="selectMood(this)">😢 Sedih</div>
+      <div class="mood-btn" data-mood="sakit"  onclick="selectMood(this)">🤒 Sakit</div>
+    </div>
+    <div id="moodRec" style="display:none;margin-top:1.25rem;padding:1rem;background:var(--accent-dim);border:1px solid rgba(57,255,20,.2);border-radius:12px;text-align:center;">
+      <div id="moodDrinkName" style="font-weight:800;font-size:1.05rem;color:var(--accent);margin-bottom:0.3rem;"></div>
+      <div id="moodDrinkDesc" style="font-size:0.82rem;color:var(--text-secondary);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Floating mood button ───────────────────────────── -->
+<div onclick="openMoodModal()" style="position:fixed;bottom:2rem;right:2rem;z-index:800;padding:0.7rem 1.2rem;background:rgba(14,14,26,.9);border:1px solid var(--accent);border-radius:100px;color:var(--accent);font-size:0.85rem;font-weight:700;cursor:pointer;backdrop-filter:blur(12px);animation:floatPulse 3s ease-in-out infinite;">
+  ⚡ Mood Check
+</div>
+
+<footer class="footer">
+  <div>© 2026 <strong>Padel X</strong> — Premium Court Booking. All rights reserved.</div>
+</footer>
+
+<style>
+.mood-btn {
+  padding: 1rem; border-radius: 12px; border: 1.5px solid var(--glass-border);
+  background: rgba(255,255,255,.03); cursor: pointer; text-align: center;
+  font-weight: 700; font-size: 1.05rem; transition: all .2s;
+}
+.mood-btn:hover, .mood-btn.active {
+  border-color: var(--accent); background: var(--accent-dim); color: var(--accent);
+}
+.court-img-green {
+  width: 100%; height: 130px;
+  background: linear-gradient(135deg, #0a2e0a 0%, #1a5e1a 30%, #39ff14 60%, #1a8a1a 100%);
+  position: relative;
+}
+.court-img-green::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='10%25' y='10%25' width='80%25' height='80%25' stroke='white' stroke-width='2' fill='none'/%3E%3Cline x1='50%25' y1='10%25' x2='50%25' y2='90%25' stroke='white' stroke-width='1.5'/%3E%3Cline x1='10%25' y1='50%25' x2='90%25' y2='50%25' stroke='white' stroke-width='2'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+@keyframes floatPulse {
+  0%,100% { box-shadow: 0 0 8px rgba(57,255,20,.3); }
+  50% { box-shadow: 0 0 22px rgba(57,255,20,.6); }
+}
+</style>
+
+<script src="app.js"></script>
+</body>
+</html>

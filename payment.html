@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padel X | Pembayaran Booking</title>
+  <meta name="description" content="Selesaikan pembayaran booking lapangan Padel X secara aman.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── Navbar ──────────────────────────────────────────── -->
+<nav class="navbar no-print">
+  <a href="index.html" class="navbar-brand">PADEL<span class="x">X</span></a>
+  <div class="navbar-links">
+    <a href="index.html">Book</a>
+    <a href="history.html">History</a>
+    <a href="#" id="moodNavBtn" class="nav-accent">⚡ Mood Check</a>
+  </div>
+</nav>
+
+<!-- ─── Page Wrapper ────────────────────────────────────── -->
+<main class="page-wrapper" style="margin-top: 80px;">
+
+  <!-- Main Payment Section -->
+  <div id="payment-section">
+    <!-- Countdown Timer -->
+    <div class="countdown-wrap no-print">
+      <div class="countdown-label">Selesaikan pembayaran dalam</div>
+      <div class="countdown-time" id="countdown">24:00:00</div>
+    </div>
+
+    <!-- Booking Summary Card -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step-badge">1</div>
+        <span class="card-title">Ringkasan Pesanan</span>
+      </div>
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span class="sr-label">Nama</span>
+          <span class="sr-value" id="summaryName">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="sr-label">Telepon</span>
+          <span class="sr-value" id="summaryPhone">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="sr-label">Court</span>
+          <span class="sr-value" id="summaryCourt">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="sr-label">Tanggal</span>
+          <span class="sr-value" id="summaryDate">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="sr-label">Waktu</span>
+          <span class="sr-value" id="summaryTime">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="sr-label">Bundle</span>
+          <span class="sr-value" id="summaryBundle">No Bundle</span>
+        </div>
+        <div class="summary-row">
+          <span class="sr-label">Extras</span>
+          <span class="sr-value" id="summaryExtras">—</span>
+        </div>
+        <div class="summary-row total-row">
+          <span class="sr-label">Total yang Harus Dibayar</span>
+          <span class="sr-value" id="summaryTotal">Rp 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Methods Card -->
+    <div class="card no-print">
+      <div class="card-header">
+        <div class="step-badge">2</div>
+        <span class="card-title">Metode Pembayaran</span>
+      </div>
+      
+      <!-- Option Tabs -->
+      <div class="payment-methods" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="pay-method selected" id="method-qris" onclick="selectMethod('qris')">
+          <div class="pay-icon">📱</div>
+          <div class="pay-name">QRIS</div>
+          <div class="pay-desc">E-Wallet / Bank QR</div>
+        </div>
+        <div class="pay-method" id="method-transfer" onclick="selectMethod('transfer')">
+          <div class="pay-icon">🏦</div>
+          <div class="pay-name">Transfer Bank</div>
+          <div class="pay-desc">Virtual Account</div>
+        </div>
+      </div>
+
+      <!-- Detail Box - QRIS -->
+      <div id="pay-detail-qris" class="pay-detail-box active" style="margin-top: 1.5rem;">
+        <div class="qr-wrap">
+          <!-- SVG QR Code -->
+          <svg width="180" height="180" viewBox="0 0 100 100" style="background:#fff; padding:10px; border-radius:10px; display:block; margin:0 auto 1rem;">
+            <path d="M5 5h30v30H5V5zm3 3v24h24V8H8z" fill="#000"/>
+            <path d="M11 11h18v18H11V11z" fill="#000"/>
+            <path d="M65 5h30v30H65V5zm3 3v24h24V8H68z" fill="#000"/>
+            <path d="M71 11h18v18H71V11z" fill="#000"/>
+            <path d="M5 65h30v30H5V65zm3 3v24h24V68H8z" fill="#000"/>
+            <path d="M11 71h18v18H11V71z" fill="#000"/>
+            <rect x="40" y="40" width="20" height="20" rx="3" fill="#ff6b00"/>
+            <text x="50" y="52" font-size="6" font-family="sans-serif" font-weight="950" fill="#fff" text-anchor="middle">QRIS</text>
+            <path d="M45 10h5v5h-5z M55 10h10v5H55z M40 20h10v5H40z M55 25h5v10h-5z M45 30h5v5h-5z M40 60h5v10h-5z M50 55h5v5h-5z M55 65h10v5H55z M45 75h5v15h-5z M50 85h10v5H50z M70 45h10v5H70z M85 40h10v5H85z M75 55h5v15h-5z M85 60h10v5H85z M70 75h5v10h-5z M80 80h15v5H80z M90 70h5v5h-5z M75 90h15v5H75z M60 45h5v5h-5z M45 45h5v5h-5z M65 55h5v5h-5z M90 50h5v5h-5z" fill="#000"/>
+          </svg>
+          <div class="text-center text-accent fw-700" style="font-size:1.1rem; margin-bottom: 0.85rem;">Padel X — QRIS Digital</div>
+          
+          <!-- Account Number for QRIS -->
+          <div class="bank-info" style="margin-bottom: 1rem; max-width: 400px; margin: 0 auto 1.5rem;">
+            <div class="bank-row">
+              <span class="bank-key">Merchant Code / ID</span>
+              <span class="bank-val" style="display:flex; align-items:center; gap: 0.5rem;">
+                <span id="qrisMerchantId" class="text-accent fw-700" style="letter-spacing:0.5px;">PADELX-QRIS-9827</span>
+                <button class="btn-secondary" style="padding: 0.25rem 0.6rem; font-size: 0.72rem; border-radius:6px;" onclick="copyText('qrisMerchantId')">Salin</button>
+              </span>
+            </div>
+            <div class="bank-row">
+              <span class="bank-key">Penyedia Layanan</span>
+              <span class="bank-val">Semua E-Wallet / Mobile Banking</span>
+            </div>
+          </div>
+          <p class="text-center text-muted" style="font-size:0.82rem; max-width:320px; margin: 0 auto;">Pindai kode QR di atas menggunakan aplikasi E-Wallet atau masukkan kode Merchant ID secara manual.</p>
+        </div>
+      </div>
+
+      <!-- Detail Box - Transfer -->
+      <div id="pay-detail-transfer" class="pay-detail-box" style="margin-top: 1.5rem;">
+        <!-- QR Code for Bank Transfer -->
+        <div class="qr-wrap" style="margin-bottom: 1.25rem;">
+          <svg id="bankQrCode" width="150" height="150" viewBox="0 0 100 100" style="background:#fff; padding:8px; border-radius:10px; display:block; margin:0 auto;">
+            <path d="M5 5h25v25H5V5zm2 2v21h21V7H7zm64 0h25v25H71V7zm2 2v21h21V9H73zM5 71h25v25H5V71zm2 2v21h21V73H7z" fill="#000"/>
+            <rect x="38" y="38" width="24" height="24" rx="4" fill="#00b4ff"/>
+            <text x="50" y="52" font-size="6" font-family="sans-serif" font-weight="950" fill="#fff" text-anchor="middle" id="bankQrLabel">BCA VA</text>
+            <path d="M40 10h5v5h-5z M55 10h5v5h-5z M45 20h10v5H45z M35 60h5v10h-5z M50 55h5v5h-5z M60 70h10v5H60z M80 40h10v5H80z M75 55h5v10h-5z M85 65h5v5h-5z M75 75h15v5H75z M65 90h10v5H65z" fill="#000"/>
+          </svg>
+          <div class="text-center text-muted mt-1" style="font-size:0.75rem;">Pindai QR ini atau gunakan nomor Virtual Account di bawah</div>
+        </div>
+
+        <div class="bank-info">
+          <div class="bank-row">
+            <span class="bank-key">Pilihan Bank</span>
+            <span class="bank-val" style="display:flex; align-items:center; gap: 0.5rem;">
+              <select id="bankSelect" class="form-select" style="padding: 0.35rem 0.75rem; font-size:0.85rem; width:160px; height:auto; display:inline-block;" onchange="updateVA()">
+                <option value="BCA">BCA Virtual Account</option>
+                <option value="Mandiri">Mandiri Virtual Account</option>
+                <option value="BNI">BNI Virtual Account</option>
+              </select>
+            </span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Nomor Virtual Account</span>
+            <span class="bank-val" style="display:flex; align-items:center; gap: 0.5rem;">
+              <span id="vaNumber" class="text-accent fw-700" style="letter-spacing:1px;">8012 3847 2948 1029</span>
+              <button class="btn-secondary" style="padding: 0.25rem 0.6rem; font-size: 0.72rem; border-radius:6px;" onclick="copyText('vaNumber')">Salin</button>
+            </span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Nama Rekening</span>
+            <span class="bank-val">PADEL X INDONESIA</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Total Pembayaran</span>
+            <span class="bank-val bank-total" id="vaTotal">Rp 0</span>
+          </div>
+        </div>
+        <p class="text-muted mt-2" style="font-size:0.8rem; text-align:center;">Transfer tepat sesuai nominal atau pindai QR di atas untuk membayar.</p>
+      </div>
+
+      <!-- Action Button -->
+      <div style="margin-top: 2rem;">
+        <button class="btn-primary" id="confirmPayBtn" onclick="processPayment()">
+          Konfirmasi & Bayar Sekarang
+        </button>
+        <div id="payError" class="alert alert-error mt-2" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ─── Mood Modal ──────────────────────────────────────── -->
+<div id="moodOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;">
+  <div class="card" style="max-width:480px;width:90%;max-height:90vh;overflow-y:auto;position:relative;padding:2rem;">
+    <button onclick="closeMoodModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-secondary);font-size:1.4rem;cursor:pointer;">×</button>
+    <h3 style="font-size:1.5rem;font-weight:800;margin-bottom:0.3rem;">How's your <span style="color:var(--accent)">mood</span> today? ⚡</h3>
+    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:1.5rem;">Pilih mood kamu untuk rekomendasi minuman terbaik!</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;" id="moodCards">
+      <div class="mood-btn" data-mood="senang" onclick="selectMood(this)">😄 Senang</div>
+      <div class="mood-btn" data-mood="lemas"  onclick="selectMood(this)">🥱 Lemas</div>
+      <div class="mood-btn" data-mood="sedih"  onclick="selectMood(this)">😢 Sedih</div>
+      <div class="mood-btn" data-mood="sakit"  onclick="selectMood(this)">🤒 Sakit</div>
+    </div>
+    <div id="moodRec" style="display:none;margin-top:1.25rem;padding:1rem;background:var(--accent-dim);border:1px solid rgba(57,255,20,.2);border-radius:12px;text-align:center;">
+      <div id="moodDrinkName" style="font-weight:800;font-size:1.05rem;color:var(--accent);margin-bottom:0.3rem;"></div>
+      <div id="moodDrinkDesc" style="font-size:0.82rem;color:var(--text-secondary);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Floating mood button ───────────────────────────── -->
+<div onclick="openMoodModal()" class="no-print" style="position:fixed;bottom:2rem;right:2rem;z-index:800;padding:0.7rem 1.2rem;background:rgba(14,14,26,.9);border:1px solid var(--accent);border-radius:100px;color:var(--accent);font-size:0.85rem;font-weight:700;cursor:pointer;backdrop-filter:blur(12px);animation:floatPulse 3s ease-in-out infinite;">
+  ⚡ Mood Check
+</div>
+
+<footer class="footer no-print">
+  <div>© 2026 <strong>Padel X</strong> — Premium Court Booking. All rights reserved.</div>
+</footer>
+
+<style>
+.mood-btn {
+  padding: 1rem; border-radius: 12px; border: 1.5px solid var(--glass-border);
+  background: rgba(255,255,255,.03); cursor: pointer; text-align: center;
+  font-weight: 700; font-size: 1.05rem; transition: all .2s;
+}
+.mood-btn:hover, .mood-btn.active {
+  border-color: var(--accent); background: var(--accent-dim); color: var(--accent);
+}
+@keyframes floatPulse {
+  0%,100% { box-shadow: 0 0 8px rgba(57,255,20,.3); }
+  50% { box-shadow: 0 0 22px rgba(57,255,20,.6); }
+}
+</style>
+
+<script src="payment.js"></script>
+</body>
+</html>
